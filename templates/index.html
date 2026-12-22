@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Resume Analyzer</h1>
+      <p>Upload your resume and paste a job description to see how closely they match.</p>
+    </header>
+
+    <form id="analyze-form" class="card" novalidate>
+      <div class="field">
+        <label for="resume">Resume (PDF or DOCX, max 5 MB)</label>
+        <label class="file-drop" for="resume">
+          <input id="resume" name="resume" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <span id="file-label" class="file-label">Choose a file or drag and drop it here</span>
+          <span class="file-hint">Files are processed in memory and never stored.</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="job-description">Job Description</label>
+        <textarea id="job-description" name="job_description" rows="8" placeholder="Paste the full job description here..."></textarea>
+      </div>
+
+      <div id="error-box" class="error-box" role="alert" hidden></div>
+
+      <button id="analyze-btn" type="submit" class="btn">
+        <span id="btn-spinner" class="spinner" hidden></span>
+        <span id="btn-text">Analyze</span>
+      </button>
+    </form>
+
+    <section id="results" class="card results" hidden>
+      <div class="score-section">
+        <div class="progress-ring">
+          <svg viewBox="0 0 120 120" width="140" height="140" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle id="ring-progress" class="ring-progress" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-value">
+            <span id="score-number">0</span><span class="score-unit">%</span>
+          </div>
+        </div>
+        <div>
+          <h2>Match Score</h2>
+          <p id="score-caption" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-panel">
+          <h3>Matched Skills</h3>
+          <ul id="matched-skills" class="skill-list matched"></ul>
+        </div>
+        <div class="skill-panel">
+          <h3>Missing Skills</h3>
+          <ul id="missing-skills" class="skill-list missing"></ul>
+        </div>
+      </div>
+
+      <div class="suggestions-panel">
+        <h3>Improvement Suggestions</h3>
+        <ol id="suggestions-list" class="suggestions-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
